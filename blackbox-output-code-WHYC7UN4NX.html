@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CapCut Pro</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(-45deg, #000, #1a0000, #000, #330011);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Gradient Background Animation */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Landing */
+.landing {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  animation: fadeInUp 1.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulsing Title */
+.landing h1 {
+  font-size: 4rem;
+  margin: 0 0 30px 0;
+  color: #ff0055;
+  text-shadow: 0 0 20px #ff0055, 0 0 40px #ff0055;
+  animation: glow 2s ease-in-out infinite alternate, pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 20px #ff0055, 0 0 40px #ff0055; }
+  to { text-shadow: 0 0 30px #ff0055, 0 0 60px #ff0055, 0 0 80px #ff0055; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Normal Follow Button */
+.follow-btn {
+  padding: 18px 35px;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ff0055, #ff1493);
+  color: white;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(255, 0, 85, 0.5);
+  transition: all 0.3s ease;
+  min-width: 200px;
+}
+
+.follow-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s;
+}
+
+.follow-btn:hover::before {
+  left: 100%;
+}
+
+.follow-btn:hover {
+  transform: translateY(-8px) scale(1.08);
+  box-shadow: 0 20px 45px rgba(255, 0, 85, 0.7);
+}
+
+/* Timer Section */
+.timer-section {
+  display: none;
+  margin-top: 30px;
+}
+
+.timer-btn {
+  padding: 18px 35px;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ff1493, #ff69b4);
+  color: white;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(255, 20, 147, 0.5);
+  transition: all 0.3s ease;
+  min-width: 200px;
+}
+
+.timer-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s;
+}
+
+.timer-btn:hover::before {
+  left: 100%;
+}
+
+.timer-btn:hover {
+  transform: translateY(-8px) scale(1.08);
+  box-shadow: 0 20px 45px rgba(255, 20, 147, 0.7);
+}
+
+.timer-display {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ff0055;
+  margin-top: 20px;
+  text-shadow: 0 0 20px #ff0055;
+  animation: pulseTimer 1s ease-in-out infinite;
+}
+
+@keyframes pulseTimer {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Main */
+.main {
+  padding: 20px;
+  display: none;
+  min-height: 100vh;
+  animation: slideInRight 1s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Name */
+.name {
+  font-size: 3.5rem;
+  margin: 20px 0;
+  color: #ff0055;
+  text-shadow: 0 0 15px #ff0055;
+  animation: bounceIn 1.5s ease-out, glowName 2s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes glowName {
+  from { text-shadow: 0 0 15px #ff0055, 0 0 30px #ff0055; }
+  to { text-shadow: 0 0 25px #ff0055, 0 0 45px #ff0055, 0 0 60px #ff0055; }
+}
+
+/* Other Buttons */
+button:not(.follow-btn):not(.timer-btn) {
+  padding: 14px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ff0055, #ff1493);
+  color: white;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(255, 0, 85, 0.4);
+}
+
+button:not(.follow-btn):not(.timer-btn)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+
+button:not(.follow-btn):not(.timer-btn):hover::before {
+  left: 100%;
+}
+
+button:not(.follow-btn):not(.timer-btn):hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(255, 0, 85, 0.6);
+}
+
+/* Apps */
+.apps button {
+  display: block;
+  width: 80%;
+  margin: 15px auto;
+  font-size: 18px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Floating Particles */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ff0055;
+  border-radius: 50%;
+  animation: floatParticle 6s linear infinite;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* H2 Animation */
+h2 {
+  font-size: 2rem;
+  margin: 40px 0 20px 0;
+  color: #ff1493;
+  animation: fadeInUp 1s ease-out 0.5s both;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .landing h1 { font-size: 2.5rem; }
+  .name { font-size: 2.5rem; }
+  h2 { font-size: 1.5rem; }
+  .follow-btn, .timer-btn { min-width: 180px; padding: 16px 30px; font-size: 16px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Floating Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Landing -->
+<div class="landing" id="landing">
+  <h1>CapCut Pro</h1>
+  <button class="follow-btn" id="followBtn">Follow Instagram</button>
+  
+  <!-- Timer Section -->
+  <div class="timer-section" id="timerSection">
+    <button class="timer-btn" id="timerBtn">Continue to Downloads</button>
+    <div class="timer-display" id="timerDisplay">
+      Wait <span id="countdown">10</span>s
+    </div>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main" id="main">
+  <div class="name">🔥 MAAZ SHAIKH 🔥</div>
+
+  <button onclick="openInstagram()">Follow Instagram</button>
+  <button onclick="window.location.href='https://an1.com'">All Mods APK</button>
+
+  <h2>Download Apps</h2>
+
+  <div class="apps">
+    <button onclick="window.location.href='https://an1.com/file_7029-dw.html'">Download CapCut</button>
+    <button onclick="window.location.href='https://an1.com/file_5132-dw.html'">Download Turbo VPN</button>
+  </div>
+</div>
+
+<script>
+// Instagram open
+function openInstagram() {
+  window.location.href = "https://www.instagram.com/shk_maaz_z11?igsh=MTNrZGRnNGJ3eHZwdw==";
+}
+
+// Show timer section
+function showTimer() {
+  document.getElementById('followBtn').style.display = 'none';
+  document.getElementById('timerSection').style.display = 'block';
+  startTimer();
+}
+
+// Start 10 sec timer
+function startTimer() {
+  const countdown = document.getElementById('countdown');
+  const timerBtn = document.getElementById('timerBtn');
+  
+  let timeLeft = 10;
+  countdown.textContent = timeLeft;
+  
+  const timer = setInterval(() => {
+    timeLeft--;
+    countdown.textContent = timeLeft;
+    
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      showMain();
+    }
+  }, 1000);
+  
+  // Manual continue button
+  timerBtn.onclick = function() {
+    clearInterval(timer);
+    showMain();
+  };
+}
+
+// Show main content
+function showMain() {
+  document.getElementById("landing").style.display = "none";
+  document.getElementById("main").style.display = "block";
+  localStorage.setItem("visited", "yes");
+}
+
+// Create floating particles
+function createParticles() {
+  const particlesContainer = document.getElementById('particles');
+  
+  setInterval(() => {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 6 + 's';
+    particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+    
+    particlesContainer.appendChild(particle);
+    
+    setTimeout(() => {
+      particle.remove();
+    }, 7000);
+  }, 300);
+}
+
+// Page load
+window.onload = function() {
+  createParticles();
+  
+  if (localStorage.getItem("visited") === "yes") {
+    setTimeout(() => {
+      document.getElementById("landing").style.display = "none";
+      document.getElementById("main").style.display = "block";
+    }, 2000);
+  }
+}
+
+// Follow button click - INSTANT Instagram
+document.getElementById('followBtn').onclick = function() {
+  localStorage.setItem("instaVisited", "yes");
+  openInstagram();
+};
+
+// Page visibility change - when user comes back from Instagram
+document.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'visible' && localStorage.getItem("instaVisited") === "yes") {
+    setTimeout(showTimer, 1000); // 1 sec delay then show timer
+    localStorage.removeItem("instaVisited");
+  }
+});
+</script>
+
+</body>
+</html>
